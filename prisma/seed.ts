@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { randomUUID } from 'node:crypto';
+import { inspect } from 'node:util';
 import { hashPassword } from 'better-auth/crypto';
 import { prisma } from '#lib/prisma';
 
@@ -64,7 +65,9 @@ async function main(): Promise<void> {
 
 main()
 	.catch((error) => {
-		console.error('Gagal membuat akun admin:', error);
+		// `inspect` dengan depth tinggi agar penyebab asli error koneksi
+		// (mis. ETIMEDOUT/ECONNREFUSED/ER_ACCESS_DENIED) ikut tercetak di log Vercel.
+		console.error('Gagal membuat akun admin:', inspect(error, { depth: 10 }));
 		process.exitCode = 1;
 	})
 	.finally(async () => {

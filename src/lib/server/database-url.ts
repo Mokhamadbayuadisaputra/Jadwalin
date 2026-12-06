@@ -49,9 +49,20 @@ export function resolveDatabaseUrl(): string {
 
 		// `ssl=true` dibaca driver MariaDB, `sslaccept=strict` dibaca Prisma CLI.
 		// Keduanya aman dikirim bersamaan.
-		const query = isTrue(read('DB_SSL')) ? '?ssl=true&sslaccept=strict' : '';
+		const params = new URLSearchParams();
 
-		return `mysql://${auth}@${host}:${port}/${encodeURIComponent(database)}${query}`;
+		if (isTrue(read('DB_SSL'))) {
+			params.set('ssl', 'true');
+			params.set('sslaccept', 'strict');
+		}
+
+		// Driver MariaDB default-nya hanya menunggu 1 detik saat connect.
+		// Dari build server Vercel (region berbeda) itu terlalu singkat, jadi
+		// naikkan dan biarkan bisa di-override lewat DB_CONNECT_TIMEOUT (ms).
+		const connectTimeout = read('DB_CONNECT_TIMEOUT') || '15000';
+		params.set('connectTimeout', connectTimeout);
+
+		return `mysql://${auth}@${host}:${port}/${encodeURIComponent(database)}?${params.toString()}`;
 	}
 
 	const explicit = read('DATABASE_URL');
