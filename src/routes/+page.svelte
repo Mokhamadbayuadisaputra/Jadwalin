@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
+	import type { PageProps } from './$types';
+	import { authClient } from '#lib/auth-client';
 	import ChatWidget from '#lib/components/ChatWidget.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -20,6 +23,13 @@
 	import type { FilterJadwal, Schedule, ScheduleInput } from '#lib/types';
 
 	type ToastData = { id: number; type: 'success' | 'info' | 'error'; message: string };
+
+	let { data }: PageProps = $props();
+
+	// Sesi klien dipakai supaya nama/email di header langsung ikut berubah
+	// setelah Pengaturan Akun menyimpan perubahan.
+	const session = authClient.useSession();
+	const activeUser = $derived($session.data?.user ?? data.user);
 
 	let now = $state(new Date());
 	let search = $state('');
@@ -84,6 +94,11 @@
 		toast = { id: Date.now(), type, message };
 	}
 
+	async function logout(): Promise<void> {
+		await authClient.signOut();
+		await goto('/login', { invalidateAll: true });
+	}
+
 	function openAdd(): void {
 		editing = null;
 		formOpen = true;
@@ -140,6 +155,13 @@
 		<div class="topbar-meta">
 			<span class="date-pill"><Icon name="calendar" size={15} /> {formatTanggal(todayKey)}</span>
 			<span class="saved-pill"><Icon name="shield" size={14} /> Tersimpan di browser</span>
+			<a class="user-pill" href="/pengaturan" title="Buka Pengaturan Akun">{activeUser.email}</a>
+			<a class="btn btn-secondary settings-btn" href="/pengaturan" title="Buka Pengaturan Akun">
+				<Icon name="users" size={15} /> Pengaturan
+			</a>
+			<button class="btn btn-secondary logout-btn" onclick={logout} title="Keluar">
+				<Icon name="chevron-right" size={15} /> Keluar
+			</button>
 		</div>
 	</div>
 </header>
@@ -293,6 +315,11 @@
 	.topbar-meta { display: flex; align-items: center; gap: 10px; }
 	.date-pill, .saved-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.73rem; font-weight: 600; }
 	.saved-pill { color: var(--success); background: var(--success-soft); border-color: #d3efe9; }
+	.user-pill { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 0.72rem; font-weight: 600; text-decoration: none; transition: border-color 0.18s ease, color 0.18s ease; }
+	.user-pill:hover { border-color: var(--primary); color: var(--primary); }
+	.settings-btn { padding: 7px 11px; font-size: 0.73rem; }
+	.logout-btn { padding: 7px 11px; font-size: 0.73rem; }
+	.logout-btn :global(svg) { transform: rotate(180deg); }
 
 	.page { max-width: 1220px; margin: 0 auto; padding: 34px 24px 48px; }
 
@@ -380,6 +407,7 @@
 	@media (max-width: 720px) {
 		.topbar-inner, .page { padding-left: 16px; padding-right: 16px; }
 		.saved-pill { display: none; }
+		.settings-btn { display: none; }
 		.hero { padding: 24px; }
 		.hero-graphic { display: none; }
 		.stats { grid-template-columns: 1fr 1fr; }

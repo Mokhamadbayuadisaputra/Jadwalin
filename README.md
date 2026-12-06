@@ -30,6 +30,13 @@ Aplikasi web berbasis **SvelteKit 3 + Svelte 5 (runes)** untuk mengelola jadwal 
    - Model default: `nvida/nemotron-3-ultra-550b-a55b:free` (sesuai permintaan; dapat di-override lewat `OPENROUTER_MODEL`).
    - Tanpa API key, widget tetap tampil dan menampilkan pesan panduan konfigurasi.
 
+5. **Panel Login & Pengaturan Akun Admin**
+   - Autentikasi email/password memakai **Better Auth** dengan penyimpanan **MySQL/MariaDB** lewat **Prisma ORM**.
+   - Halaman `/login` menjadi satu-satunya pintu masuk; pendaftaran publik dinonaktifkan.
+   - Panel utama dan API chatbot menolak permintaan dari pengunjung yang belum login sebagai admin.
+   - Satu akun admin dibuat lewat seed script; kata sandinya disimpan di `.env` (tidak di-commit).
+   - Halaman `/pengaturan` (tombol di header) untuk mengubah nama, email (tanpa verifikasi), dan password.
+
 ## Menjalankan aplikasi
 
 ```bash
@@ -37,7 +44,46 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173`.
+Buka `http://localhost:5173`. Tanpa login, halaman tersebut akan otomatis dialihkan ke `/login`.
+
+## Menyiapkan login (MySQL + Prisma + Better Auth)
+
+1. Pastikan MySQL/MariaDB berjalan, lalu buat database kosong, misalnya `jadwalin`.
+2. Isi `.env` (salin dari `.env.example` jika belum ada):
+
+   ```env
+   DATABASE_URL=mysql://root@localhost:3306/jadwalin
+   BETTER_AUTH_SECRET=<rahasia-acak>
+   BETTER_AUTH_URL=http://localhost:5173
+   ADMIN_EMAIL=admin@jadwalin.local
+   ADMIN_PASSWORD=<password-admin>
+   ```
+
+   `BETTER_AUTH_SECRET` bisa dibuat dengan `openssl rand -base64 32`.
+
+   **Memakai database external:** isi `DB_HOST`, `DB_PORT`, `DB_USER`,
+   `DB_PASSWORD`, `DB_NAME`, dan set `DB_SSL=true` bila provider mewajibkan
+   SSL/TLS. Selama `DB_HOST` diisi, nilai `DATABASE_URL` diabaikan.
+   Alternatifnya, isi `DATABASE_URL` langsung dengan connection string dari
+   penyedia database:
+
+   ```env
+   DATABASE_URL=mysql://user:password@host-provider:3306/jadwalin
+   ```
+
+   URL koneksi disusun di `src/lib/server/database-url.ts` dan dipakai oleh
+   Prisma CLI (`prisma7.config.ts`) maupun Prisma Client (`src/lib/prisma.ts`).
+3. Buat tabel, client Prisma, dan akun admin:
+
+   ```bash
+   npm run db:generate
+   npm run db:migrate -- --name init
+   npm run db:seed
+   ```
+
+4. Buka `http://localhost:5173/login` dan masuk dengan `ADMIN_EMAIL` / `ADMIN_PASSWORD` dari `.env`.
+
+`npm run db:seed` aman dijalankan ulang: akun admin yang sama akan diperbarui (misalnya setelah mengganti `ADMIN_PASSWORD`). Endpoint `/api/auth/sign-up/email` sengaja dinonaktifkan, sehingga tidak ada pendaftaran publik.
 
 > Notifikasi browser hanya tersedia di `localhost` atau HTTPS. Halaman harus tetap terbuka agar pengingat real-time berjalan.
 
@@ -79,12 +125,24 @@ npm run build   # build produksi
 ```
 src/
 ├── env.ts                         # deklarasi environment variable (SvelteKit 3)
+├── hooks.server.ts                # mount Better Auth + isi session ke event.locals
 ├── routes/
-│   ├── +page.svelte               # dashboard utama
-│   └── api/chat/+server.ts        # proxy aman ke OpenRouter
+│   ├── +page.server.ts            # pengaman panel utama (admin only)
+│   ├── +page.svelte               # dashboard utama + tombol keluar/pengaturan
+│   ├── login/+page.svelte         # halaman login
+│   ├── pengaturan/+page.svelte    # ganti nama, email, dan password
+│   └── api/chat/+server.ts        # proxy aman ke OpenRouter (admin only)
 └── lib/
+    ├── server/auth.ts             # konfigurasi Better Auth + Prisma adapter
+    ├── auth-client.ts             # klien Better Auth untuk browser
+    ├── prisma.ts                  # Prisma Client + driver adapter MySQL/MariaDB
     ├── schedule.ts                # utilitas tanggal, jam, dan deteksi bentrok
     ├── notifications.ts           # izin, notifikasi, dan suara peringatan
     ├── stores/schedules.svelte.ts # state reaktif + localStorage
     └── components/                # form, daftar, panel notifikasi, chat, dll.
+
+prisma/
+├── schema.prisma                  # model User/Session/Account/Verification
+├── seed.ts                        # membuat/memperbarui akun admin
+└── migrations/                    # migrasi SQL yang sudah diterapkan
 ```

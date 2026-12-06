@@ -44,11 +44,18 @@ DATA JADWAL PENGGUNA:
 ${ringkasan}`;
 }
 
-export const GET: RequestHandler = () => {
+export const GET: RequestHandler = ({ locals }) => {
+	if (locals.user?.role !== 'admin') {
+		return json({ error: 'Anda belum login sebagai admin.' }, { status: 401 });
+	}
 	return json({ configured: Boolean(OPENROUTER_API_KEY), model: MODEL });
 };
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, locals }) => {
+	if (locals.user?.role !== 'admin') {
+		return json({ error: 'Anda belum login sebagai admin.' }, { status: 401 });
+	}
+
 	const apiKey = OPENROUTER_API_KEY;
 
 	if (!apiKey) {

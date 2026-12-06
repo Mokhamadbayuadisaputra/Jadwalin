@@ -19,6 +19,9 @@ Thumbs.db
 !.env.example
 !.env.test
 
+# Generated Prisma Client (dibuat oleh `npm run db:generate`)
+/src/generated/prisma
+
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
