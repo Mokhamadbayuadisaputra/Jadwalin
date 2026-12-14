@@ -146,3 +146,6 @@ prisma/
 ├── seed.ts                        # membuat/memperbarui akun admin
 └── migrations/                    # migrasi SQL yang sudah diterapkan
 ```
+
+5. **Vidio**
+   https://github.com/Mokhamadbayuadisaputra/Jadwalin/issues/1#issue-7002518790
