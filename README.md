@@ -150,14 +150,16 @@ prisma/
 5. **Demo**
    
    1. Login
-      <img width="1410" height="744" alt="login" src="https://github.com/user-attachments/assets/ae8697bd-e72e-4dc0-a3ab-6e1f671cfce4" />
+      <img width="1366" height="744" alt="login" src="https://github.com/user-attachments/assets/93da8b07-434d-462b-981e-d602d07666c6" />
+
       ini adalah tampilan login awal
       
    2. Dashboard
       
       ini adalah tampilan dashboard
 
-   
+   contoh
+   https://youtu.be/fHUDtDoiV1Q?si=NuvPS7oP0eApiJGr
 
 
 
