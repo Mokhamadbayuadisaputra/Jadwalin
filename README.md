@@ -147,5 +147,18 @@ prisma/
 └── migrations/                    # migrasi SQL yang sudah diterapkan
 ```
 
-5. **Vidio**
-   https://github.com/Mokhamadbayuadisaputra/Jadwalin/issues/1#issue-7002518790
+5. **Demo**
+   
+   1. Login
+      <img width="1410" height="744" alt="login" src="https://github.com/user-attachments/assets/ae8697bd-e72e-4dc0-a3ab-6e1f671cfce4" />
+      ini adalah tampilan login awal
+      
+   2. Dashboard
+      
+      ini adalah tampilan dashboard
+
+   
+
+
+
+
