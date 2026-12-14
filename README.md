@@ -147,22 +147,33 @@ prisma/
 └── migrations/                    # migrasi SQL yang sudah diterapkan
 ```
 
-5. **Demo**
+5. ## **Demo**
    
    1. Login
       <img width="1366" height="744" alt="login" src="https://github.com/user-attachments/assets/93da8b07-434d-462b-981e-d602d07666c6" />
 
       
    2. Dashboard
-      <img width="1542" height="3824" alt="localhost_5173_ (1)" src="https://github.com/user-attachments/assets/47c91599-9716-409a-ab8e-bc7ae364ce36" />
+     <img width="1365" height="737" alt="dashboard" src="https://github.com/user-attachments/assets/c21bd5d5-104a-4663-961d-4a21e1066d6a" />
+
       
    3. Pengaturan
       <img width="1542" height="1718" alt="localhost_5173_pengaturan" src="https://github.com/user-attachments/assets/88657a30-2225-457b-b199-da9599f6c207" />
 
    *note, vidio saya up ke yt karna size terlalu besar
+   
    4. Vidio : https://youtu.be/s7IeEjDnWO0 
    
+## Penjelasan Alur kerja
+Video demo dimulai dari halaman utama aplikasi Jadwalin yang menampilkan sapaan kepada pengguna beserta ringkasan agenda kuliah dan tugas, lalu memperlihatkan proses autentikasi dengan menekan tombol Keluar di pojok kanan atas. Setelah diarahkan ke halaman login bertajuk "Selamat datang kembali", pengguna memasukkan alamat email mahasiswa terdaftar beserta kata sandi dan menekan tombol Masuk yang berubah menjadi status Memeriksa... sebelum kembali masuk ke halaman utama dashboard.
 
+Pada tampilan dashboard utama, terlihat kartu statistik real-time yang merangkum Total Jadwal, jadwal Hari Ini, jadwal Akan Datang, dan jumlah Jadwal Bentrok, diikuti bagian Daftar Jadwal di sisi kiri serta panel Pengingat Notifikasi dan Agenda Hari Ini di sisi kanan. Dalam demo ini diperlihatkan pula cara menghapus jadwal lama satu per satu hingga daftar kosong, kemudian menggunakan tombol Muat data contoh untuk mengisi ulang tiga contoh jadwal kuliah, tugas, dan rapat himpunan—di mana dua jadwal pertama otomatis terdeteksi saling bertabrakan jamnya dan ditandai label merah Bentrok. Pengguna juga menguji fitur notifikasi browser melalui tombol Kirim notifikasi uji coba dengan opsi suara peringatan aktif agar pengingat muncul 15 menit sebelum acara dimulai.
+
+Selanjutnya, demo menunjukkan alur penambahan agenda baru melalui tombol + Tambah Jadwal yang membuka jendela formulir pengisian Nama Jadwal, Kegiatan (zoom), Kategori (Lainnya), Hari / Tanggal (Sabtu, 19 Desember 2026), Jam Mulai (10.00) hingga Jam Selesai (12.00), serta Lokasi (rumah). Selama proses pengisian waktu berlangsung, sistem secara otomatis mengecek tabrakan jadwal dan menampilkan notifikasi hijau bertuliskan "Tidak ada jadwal yang bertabrakan pada waktu ini" sebelum jadwal baru tersebut disimpan dan langsung muncul pada daftar jadwal maupun ringkasan Jadwal Terdekat.
+
+Setelah jadwal tersimpan, demo beralih ke fitur chatbot Asisten Jadwal melalui ikon pesan di pojok kanan bawah layar. Pengguna mengetikkan perintah "rekap semua jadwal", lalu asisten AI membalas dengan merangkum seluruh empat agenda yang tersimpan secara terurut lengkap dengan hari, tanggal, jam, lokasi, kategori, serta status bentroknya. Di bagian akhir balasan, AI juga memberikan catatan penting mengenai dua jadwal yang bertabrakan di hari yang sama dan menyarankan pengguna untuk menyesuaikan ulang waktunya dengan dosen atau kelompok.
+
+Menjelang akhir video, pengguna membuka halaman Pengaturan Akun melalui tombol di navigasi atas yang menampilkan formulir pengelolaan identitas akun. Halaman ini menyediakan fitur Ubah Nama & Email yang langsung berlaku tanpa perlu verifikasi ulang, serta fitur Ubah Password (minimal 8 karakter) yang secara otomatis mencabut sesi aktif di perangkat lain demi keamanan sebelum pengguna kembali ke halaman utama dashboard.
 
 
 
