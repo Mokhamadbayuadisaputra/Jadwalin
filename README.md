@@ -152,14 +152,16 @@ prisma/
    1. Login
       <img width="1366" height="744" alt="login" src="https://github.com/user-attachments/assets/93da8b07-434d-462b-981e-d602d07666c6" />
 
-      ini adalah tampilan login awal
       
    2. Dashboard
+      <img width="1542" height="3824" alt="localhost_5173_ (1)" src="https://github.com/user-attachments/assets/47c91599-9716-409a-ab8e-bc7ae364ce36" />
       
-      ini adalah tampilan dashboard
+   3. Pengaturan
+      <img width="1542" height="1718" alt="localhost_5173_pengaturan" src="https://github.com/user-attachments/assets/88657a30-2225-457b-b199-da9599f6c207" />
 
-   contoh
-   https://youtu.be/fHUDtDoiV1Q?si=NuvPS7oP0eApiJGr
+   *note, vidio saya up ke yt karna size terlalu besar
+   4. Vidio : https://youtu.be/s7IeEjDnWO0 
+   
 
 
 
